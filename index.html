@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#12262b">
 <meta property="og:title" content="Monke Mystery">
 <meta property="og:description" content="Monke Mystery, a VR murder mystery game.">
+<meta property="og:image" content="https://keffery4752.github.io/monke-mystery/picture.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e2372b'/%3E%3Ccircle cx='11' cy='11' r='4' fill='%23fff' opacity='.55'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,10 +37,11 @@
 
   h1 { font-weight: 400; font-size: clamp(56px, 20vw, 96px); line-height: .92; text-align: center; text-shadow: 0 .07em 0 #000; }
   h1 img { display: block; max-width: min(560px, 84vw); max-height: 160px; }
+  h1.inpicture { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* the name is in the picture: only for screen readers */
 
   .trailer { position: relative; width: var(--page); padding: 12px; background: var(--paper); box-shadow: 0 14px 30px rgba(0, 0, 0, .45); }
   #screen { aspect-ratio: 16 / 9; background: var(--screen); }
-  #screen > * { display: block; width: 100%; height: 100%; border: 0; }
+  #screen > * { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
   .string { position: absolute; bottom: calc(100% - 9px); width: calc((100vw - var(--page)) / 2 + 14px); height: clamp(34px, 11vw, 150px); overflow: visible; pointer-events: none; }
   .string path { fill: none; stroke: var(--string); stroke-width: 4; vector-effect: non-scaling-stroke; }
   .string.l { right: calc(100% - 14px); }
@@ -142,11 +144,12 @@
   /* ===== FILL THESE IN LATER. Anything left as "" stays blank. ===== */
   const SITE = {
     trailer: "",                     // YouTube link, or a video file in this folder like "trailer.mp4"
+    picture: "picture.jpg",          // shown in the frame until there is a trailer (the name is in it, so the big title is hidden)
     background: "background.jpg",    // picture or .mp4 gameplay clip; the page blurs it by itself
     logo: "",                        // like "logo.png"
     volume: 0.6,                     // hover sound: 0 is off, 1 is loudest
     links: {
-      meta: "https://www.meta.com/experiences/quest/1456808454182988/?require_login=true",
+      meta: "https://www.meta.com/experiences/monke-mystery/1456808454182988/",
       discord: "https://discord.gg/5y3BQkgpEY",
       tiktok: "https://www.tiktok.com/@recklesscreationgames",
       youtube: "https://www.youtube.com/@OfficalRecklessCreations"
@@ -174,6 +177,9 @@
     document.getElementById("screen").append(id
       ? make("iframe", { src: "https://www.youtube-nocookie.com/embed/" + id, title: "Monke Mystery trailer", allowFullscreen: true })
       : make("video", { src: SITE.trailer, controls: true, playsInline: true }));
+  } else if (SITE.picture) {
+    document.getElementById("screen").append(make("img", { src: SITE.picture, alt: "Monke Mystery" }));
+    document.getElementById("logo").classList.add("inpicture");
   }
   // Hover sound: a real clip from Kenney's "Interface Sounds" pack (public domain, CC0), built into the page.
   const CLIPS = {
